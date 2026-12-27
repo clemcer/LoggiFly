@@ -399,7 +399,6 @@ class DockerLogMonitor:
             hostname=self.hostname,
             logger=self.logger
         )
-        self._registry.add(ctx)
         # Create a MonitoredContainerTarget adapter and log processor
         monitored_target = MonitoredContainerTarget(ctx, self)
         processor = LogProcessor(
@@ -409,6 +408,7 @@ class DockerLogMonitor:
         )
         # Add the processor to the container context
         ctx.set_processor(processor)
+        self._registry.add(ctx)
         return ctx
 
     def _stop_and_close_stream(self, ctx: MonitoredContainerContext, wait_for_thread: bool = True, wait_timeout: float = 2.0) -> bool:
